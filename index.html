@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>六年級英語不規則動詞 3D 記憶大師 V3.1</title>
+    <title>鐘聲學校不規則動詞練習</title>
     <style>
         :root {
             --primary: #2c3e50;
             --accent: #3498db;
             --success: #27ae60;
             --danger: #e74c3c;
-            --warning: #f1c40f;
             --bg: #f4f7f6;
         }
 
@@ -21,32 +20,34 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-bottom: 50px;
+            padding-bottom: 30px;
         }
 
+        /* 縮小後的 Header */
         .header {
             background: var(--primary);
             color: white;
             width: 100%;
-            padding: 20px 0;
+            padding: 10px 0; /* 大幅縮小高度 */
             text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 100;
         }
+        .header h2 { margin: 0; font-size: 1.2rem; } /* 標題字體也適度縮小 */
 
         .filter-bar {
-            display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-            padding: 15px; background: white; width: 100%; box-sizing: border-box;
+            display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;
+            padding: 10px; background: white; width: 100%; box-sizing: border-box;
+            border-bottom: 1px solid #ddd;
         }
 
-        /* 3D 卡片核心樣式 */
         .card-container {
-            margin-top: 30px;
+            margin-top: 20px;
             width: 90%;
-            max-width: 550px;
-            height: 450px;
+            max-width: 500px;
+            height: 400px;
             perspective: 1000px;
         }
 
@@ -66,63 +67,59 @@
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
-            border-radius: 25px;
-            padding: 30px;
+            border-radius: 20px;
+            padding: 25px;
             box-sizing: border-box;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             background: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            border: 2px solid #eee;
+            border: 1px solid #eee;
         }
 
-        /* 背面樣式 */
         .card-back {
             transform: rotateY(180deg);
             background-color: #f0f7ff;
             text-align: center;
         }
 
-        .verb-present { font-size: 42px; font-weight: bold; color: var(--accent); margin-bottom: 10px; }
+        .verb-present { font-size: 38px; font-weight: bold; color: var(--accent); margin-bottom: 5px; }
         
-        .verb-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .form-box { background: #f8f9fa; padding: 12px; border-radius: 12px; border: 1px solid #eee; }
-        .form-label { font-size: 11px; color: #7f8c8d; text-transform: uppercase; }
-        .form-value { font-size: 20px; font-weight: 600; color: var(--primary); }
+        .verb-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+        .form-box { background: #f8f9fa; padding: 10px; border-radius: 10px; border: 1px solid #eee; }
+        .form-label { font-size: 10px; color: #7f8c8d; }
+        .form-value { font-size: 18px; font-weight: 600; color: var(--primary); }
 
-        .chinese-title { font-size: 32px; font-weight: bold; color: #2d3436; margin-bottom: 20px; }
-        .memo-box { background: white; padding: 20px; border-radius: 15px; border-left: 5px solid var(--success); text-align: left; }
-        .memo-text { font-size: 19px; color: #444; line-height: 1.6; }
+        .chinese-title { font-size: 28px; font-weight: bold; color: #2d3436; margin-bottom: 15px; }
+        .memo-box { background: white; padding: 15px; border-radius: 12px; border-left: 4px solid var(--success); text-align: left; }
+        .memo-text { font-size: 17px; color: #444; line-height: 1.5; }
 
         .quiz-input {
-            width: 100%; padding: 12px; font-size: 18px; border: 2px solid #ddd;
-            border-radius: 8px; margin-top: 10px; text-align: center; outline: none;
+            width: 100%; padding: 10px; font-size: 16px; border: 2px solid #ddd;
+            border-radius: 8px; margin-top: 8px; text-align: center; box-sizing: border-box;
         }
         .quiz-input.correct { border-color: var(--success); background: #eafff2; }
         .quiz-input.wrong { border-color: var(--danger); background: #fff2f2; }
 
-        .controls { display: flex; gap: 10px; margin-top: 25px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 550px;}
-        .btn { padding: 12px 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 5px; transition: 0.2s;}
+        .controls { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; justify-content: center; width: 90%; max-width: 500px;}
+        .btn { padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 4px; transition: 0.2s;}
         .btn-main { background: var(--accent); color: white; }
         .btn-outline { background: #eee; color: #333; }
         .btn-fav { background: #fff0f0; color: #e74c3c; border: 1px solid #ffcccc; }
         .btn-fav.active { background: #e74c3c; color: white; }
         
-        .tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; color: white; position: absolute; top: 20px; right: 20px; z-index: 10; }
+        .tag { font-size: 11px; padding: 3px 10px; border-radius: 15px; color: white; position: absolute; top: 15px; right: 15px; z-index: 10; }
         .tag-aaa { background: #2ecc71; } .tag-abb { background: #3498db; } .tag-abc { background: #9b59b6; } .tag-reg { background: #95a5a6; } .tag-aba { background: #e67e22; }
 
-        .fav-count { background: #e74c3c; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
-        .flip-hint { position: absolute; bottom: 15px; width: 100%; left: 0; color: #bdc3c7; font-size: 12px; text-align: center; }
-
-        @media (max-width: 600px) { .card-container { height: 480px; } }
+        .fav-count { background: #e74c3c; color: white; padding: 1px 6px; border-radius: 8px; font-size: 10px; }
+        .flip-hint { position: absolute; bottom: 10px; width: 100%; left: 0; color: #bdc3c7; font-size: 11px; text-align: center; }
     </style>
 </head>
 <body>
 
 <div class="header">
-    <h2>不規則動詞 3D 記憶大師</h2>
-    <p>120 核心詞彙 · 呈分試加分利器</p>
+    <h2>鐘聲學校不規則動詞練習</h2>
 </div>
 
 <div class="filter-bar">
@@ -136,37 +133,36 @@
 <div class="card-container">
     <div class="card-inner" id="cardInner" onclick="handleFlip(event)">
         <div class="card-front">
-            <span id="typeTag" class="tag tag-aaa">AAA</span>
-            <button class="btn btn-outline" style="position:absolute; top:15px; left:15px; padding:6px 12px; z-index:10;" onclick="speakTrio(event)">📢 聯讀</button>
-            
+            <span id="typeTag" class="tag">AAA</span>
+            <button class="btn btn-outline" style="position:absolute; top:12px; left:12px; padding:4px 8px; z-index:10;" onclick="speakTrio(event)">📢 讀音</button>
             <div class="verb-present" id="p_tense">...</div>
             
             <div id="quizArea" style="display: none;">
                 <input type="text" id="inputPast" class="quiz-input" placeholder="Past Tense?" onclick="event.stopPropagation()">
                 <input type="text" id="inputPP" class="quiz-input" placeholder="Past Participle?" onclick="event.stopPropagation()">
-                <button class="btn btn-main" style="width:100%; margin-top:15px; justify-content:center;" onclick="checkAnswer(event)">提交檢查</button>
+                <button class="btn btn-main" style="width:100%; margin-top:10px; justify-content:center;" onclick="checkAnswer(event)">檢查拼寫</button>
             </div>
 
             <div class="verb-forms" id="formsArea">
                 <div class="form-box">
-                    <div class="form-label">Simple Past</div>
+                    <div class="form-label">Past Tense</div>
                     <div class="form-value" id="s_past">...</div>
                 </div>
                 <div class="form-box">
-                    <div class="form-label">Past Participle</div>
+                    <div class="form-label">P.P.</div>
                     <div class="form-value" id="p_part">...</div>
                 </div>
             </div>
-            <div class="flip-hint">💡 點擊卡片空白處查看記憶提示</div>
+            <div class="flip-hint">💡 點擊卡片查看翻譯</div>
         </div>
 
         <div class="card-back">
             <div class="chinese-title" id="c_trans">...</div>
             <div class="memo-box">
-                <div style="font-weight: bold; color: var(--success); margin-bottom: 5px;">💡 記憶點：</div>
+                <div style="font-weight: bold; color: var(--success); font-size: 14px; margin-bottom: 5px;">💡 記憶點：</div>
                 <div class="memo-text" id="m_tip">...</div>
             </div>
-            <div class="flip-hint">🔄 點擊返回練習</div>
+            <div class="flip-hint">🔄 點擊返回</div>
         </div>
     </div>
 </div>
@@ -178,9 +174,10 @@
     <button class="btn btn-fav" id="favBtn" onclick="toggleFav(event)">❤️ 收藏</button>
 </div>
 
-<p style="color:#95a5a6; font-size:14px; margin-top: 15px;">進度: <span id="currentIndexDisplay">1</span> / <span id="totalCountDisplay">120</span></p>
+<p style="color:#95a5a6; font-size:12px; margin-top: 15px;">進度: <span id="currentIndexDisplay">1</span> / <span id="totalCountDisplay">120</span></p>
 
 <script>
+    // 數據庫與邏輯保持與上一版一致
     const allData = [
         { v1: "be (is/am/are)", v2: "was/were", v3: "been", type: "ABC", zh: "是/存在", tip: "Be-was-been: 像 'be' 在過去是 'was'，已經 'been' 過。" },
         { v1: "become", v2: "became", v3: "become", type: "ABA", zh: "成為", tip: "Become-became-become: 回歸原形，像循環。" },
@@ -200,7 +197,7 @@
         { v1: "cost", v2: "cost", v3: "cost", type: "AAA", zh: "花費", tip: "不變形。" },
         { v1: "cough", v2: "coughed", v3: "coughed", type: "REG", zh: "咳嗽", tip: "規則加 'ed'。" },
         { v1: "crash", v2: "crashed", v3: "crashed", type: "REG", zh: "撞毀", tip: "規則加 'ed'。" },
-        { v1: "cross", v2: "穿越", v3: "crossed", type: "REG", zh: "穿越", tip: "規則加 'ed'。" },
+        { v1: "cross", v2: "crossed", v3: "crossed", type: "REG", zh: "穿越", tip: "規則加 'ed'。" },
         { v1: "cut", v2: "cut", v3: "cut", type: "AAA", zh: "切割", tip: "不變形。" },
         { v1: "cycle", v2: "cycled", v3: "cycled", type: "REG", zh: "騎自行車", tip: "規則加 'd'。" },
         { v1: "dig", v2: "dug", v3: "dug", type: "ABB", zh: "挖", tip: "Dig-dug-dug: 'dug' 挖洞聲。" },
@@ -312,7 +309,7 @@
     function updateUI() {
         const item = currentList[currentIndex];
         const inner = document.getElementById('cardInner');
-        inner.classList.remove('is-flipped'); // 切換單詞時重置翻轉
+        inner.classList.remove('is-flipped'); 
 
         document.getElementById('p_tense').innerText = item.v1;
         document.getElementById('s_past').innerText = item.v2;
@@ -342,7 +339,6 @@
     }
 
     function handleFlip(e) {
-        // 如果點擊的是按鈕或輸入框，不翻轉
         if (e.target.closest('button') || e.target.closest('input')) return;
         document.getElementById('cardInner').classList.toggle('is-flipped');
     }
@@ -359,7 +355,6 @@
         const item = currentList[currentIndex];
         const v2In = document.getElementById('inputPast');
         const v3In = document.getElementById('inputPP');
-        
         const isCorrect = (val, target) => target.toLowerCase().split('/').includes(val.trim().toLowerCase());
         
         v2In.className = `quiz-input ${isCorrect(v2In.value, item.v2) ? 'correct' : 'wrong'}`;
