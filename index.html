@@ -3,197 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>鐘聲學校不規則動詞練習 - iPad 專業版</title>
+    <title>鐘聲學校不規則動詞練習 - 120詞完整版</title>
     <style>
-        :root {
-            --primary: #2c3e50;
-            --accent: #3498db;
-            --success: #27ae60;
-            --danger: #e74c3c;
-            --warning: #f1c40f;
-            --bg: #f0f2f5;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, "Microsoft JhengHei", sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .header {
-            background: var(--primary);
-            color: white;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        /* iPad 橫向佈局 */
-        .main-container {
-            display: flex;
-            flex: 1;
-            padding: 20px;
-            gap: 20px;
-            align-items: flex-start;
-            justify-content: center;
-        }
-
-        /* 詞卡區域 */
-        .card-column {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 600px;
-        }
-
-        /* 右側按鈕區域 - 方便iPad右手操作 */
-        .controls-column {
-            width: 180px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .filter-bar {
-            display: flex;
-            gap: 10px;
-            padding: 10px 20px;
-            background: white;
-            border-bottom: 1px solid #ddd;
-            overflow-x: auto;
-        }
-
-        .card-container {
-            width: 100%;
-            height: 450px;
-            perspective: 1000px;
-        }
-
-        .card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-style: preserve-3d;
-            cursor: pointer;
-        }
-
+        :root { --primary: #2c3e50; --accent: #3498db; --success: #27ae60; --danger: #e74c3c; --warning: #f1c40f; --bg: #f0f2f5; }
+        body { font-family: 'Segoe UI', Tahoma, "Microsoft JhengHei", sans-serif; background-color: var(--bg); margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .header { background: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .main-container { display: flex; flex: 1; padding: 20px; gap: 20px; align-items: flex-start; justify-content: center; }
+        .card-column { flex: 1; display: flex; flex-direction: column; align-items: center; max-width: 600px; }
+        .controls-column { width: 180px; display: flex; flex-direction: column; gap: 15px; }
+        .filter-bar { display: flex; gap: 10px; padding: 10px 20px; background: white; border-bottom: 1px solid #ddd; overflow-x: auto; white-space: nowrap; }
+        .card-container { width: 100%; height: 450px; perspective: 1000px; }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; cursor: pointer; }
         .card-inner.is-flipped { transform: rotateY(180deg); }
-
-        .card-front, .card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 25px;
-            padding: 40px;
-            box-sizing: border-box;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            background: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            border: 1px solid #eee;
-        }
-
-        .card-back {
-            transform: rotateY(180deg);
-            background-color: #f0f7ff;
-            text-align: center;
-        }
-
-        /* 詞卡上的收藏按鈕 */
-        .card-fav-btn {
-            position: absolute;
-            top: 20px;
-            right: 80px;
-            background: none;
-            border: none;
-            font-size: 40px;
-            cursor: pointer;
-            z-index: 20;
-            color: #ddd;
-            transition: transform 0.2s;
-        }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 25px; padding: 40px; box-sizing: border-box; box-shadow: 0 15px 35px rgba(0,0,0,0.1); background: white; display: flex; flex-direction: column; justify-content: center; border: 1px solid #eee; }
+        .card-back { transform: rotateY(180deg); background-color: #f0f7ff; text-align: center; }
+        .card-fav-btn { position: absolute; top: 20px; right: 80px; background: none; border: none; font-size: 40px; cursor: pointer; z-index: 20; color: #ddd; transition: transform 0.2s; }
         .card-fav-btn.active { color: var(--danger); }
-        .card-fav-btn:active { transform: scale(1.2); }
-
-        /* 讀音按鈕加大 */
-        .speak-btn-large {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            padding: 15px 25px;
-            font-size: 20px;
-            background: #fff;
-            border: 2px solid var(--accent);
-            border-radius: 50px;
-            color: var(--accent);
-            cursor: pointer;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .verb-present { font-size: 50px; font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 20px; }
+        .speak-btn-large { position: absolute; top: 20px; left: 20px; padding: 15px 25px; font-size: 20px; background: #fff; border: 2px solid var(--accent); border-radius: 50px; color: var(--accent); cursor: pointer; z-index: 20; display: flex; align-items: center; gap: 8px; }
+        .verb-present { font-size: 45px; font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 20px; }
         .verb-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .form-box { background: #f8f9fa; padding: 20px; border-radius: 15px; border: 1px solid #eee; text-align: center;}
         .form-label { font-size: 14px; color: #7f8c8d; margin-bottom: 5px; }
-        .form-value { font-size: 24px; font-weight: 600; color: var(--accent); }
-
-        /* 按鈕風格加大 */
-        .btn {
-            padding: 18px 20px;
-            border: none;
-            border-radius: 15px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 18px;
-            transition: all 0.2s;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+        .form-value { font-size: 22px; font-weight: 600; color: var(--accent); }
+        .btn { padding: 18px 20px; border: none; border-radius: 15px; cursor: pointer; font-weight: bold; font-size: 18px; transition: all 0.2s; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         .btn-main { background: var(--accent); color: white; }
         .btn-random { background: var(--warning); color: #333; }
         .btn-outline { background: white; color: #333; border: 1px solid #ccc; }
-        .btn:active { transform: translateY(2px); box-shadow: none; }
-
         .tag { font-size: 14px; padding: 5px 15px; border-radius: 10px; color: white; position: absolute; top: 25px; right: 25px; }
-        .tag-aaa { background: #2ecc71; } .tag-abb { background: #3498db; } .tag-abc { background: #9b59b6; }
-
-        /* 收藏列表彈窗 */
-        #favModal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); z-index: 1000;
-            justify-content: center; align-items: center;
-        }
-        .modal-content {
-            background: white; width: 80%; max-width: 500px; max-height: 70vh;
-            border-radius: 20px; padding: 20px; overflow-y: auto;
-        }
-        .fav-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
-
-        .quiz-input {
-            width: 100%; padding: 15px; font-size: 20px; border: 3px solid #ddd;
-            border-radius: 12px; margin-top: 10px; text-align: center;
-        }
+        .tag-aaa { background: #2ecc71; } .tag-abb { background: #3498db; } .tag-abc { background: #9b59b6; } .tag-aba { background: #e67e22; } .tag-reg { background: #95a5a6; }
+        #favModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; width: 80%; max-width: 500px; max-height: 70vh; border-radius: 20px; padding: 20px; overflow-y: auto; }
+        .fav-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;}
+        .quiz-input { width: 100%; padding: 15px; font-size: 20px; border: 3px solid #ddd; border-radius: 12px; margin-top: 10px; text-align: center; }
     </style>
 </head>
 <body>
 
 <div class="header">
-    <h2>鐘聲學校不規則動詞練習</h2>
-    <button class="btn btn-outline" style="padding: 10px;" onclick="showFavList()">📋 收藏列表 (<span id="favCount">0</span>)</button>
+    <h2>鐘聲學校不規則動詞練習 (120詞)</h2>
+    <button class="btn btn-outline" style="padding: 10px;" onclick="showFavList()">📋 收藏清單 (<span id="favCount">0</span>)</button>
 </div>
 
 <div class="filter-bar">
@@ -201,7 +49,8 @@
     <button class="btn btn-outline" onclick="setFilter('AAA')">AAA</button>
     <button class="btn btn-outline" onclick="setFilter('ABB')">ABB</button>
     <button class="btn btn-outline" onclick="setFilter('ABC')">ABC</button>
-    <button class="btn btn-main" onclick="setFilter('FAV')">❤️ 我的收藏</button>
+    <button class="btn btn-outline" onclick="setFilter('ABA')">ABA</button>
+    <button class="btn btn-outline" onclick="setFilter('REG')">Regular</button>
 </div>
 
 <div class="main-container">
@@ -210,217 +59,229 @@
             <div class="card-inner" id="cardInner" onclick="handleFlip(event)">
                 <div class="card-front">
                     <button class="speak-btn-large" onclick="speakTrio(event)">📢 讀音</button>
-                    <button class="card-fav-btn" id="cardFavBtn" onclick="toggleFav(event)">★</button>
+                    <button class="card-fav-btn" id="cardFavBtn" onclick="toggleFav(event)">☆</button>
                     <span id="typeTag" class="tag">AAA</span>
-                    
                     <div class="verb-present" id="p_tense">...</div>
-
                     <div id="quizArea" style="display: none;">
                         <input type="text" id="inputPast" class="quiz-input" placeholder="Past Tense?" onclick="event.stopPropagation()">
                         <input type="text" id="inputPP" class="quiz-input" placeholder="Past Participle?" onclick="event.stopPropagation()">
                         <button class="btn btn-main" style="width:100%; margin-top:15px;" onclick="checkAnswer(event)">檢查拼寫</button>
                     </div>
-
                     <div class="verb-forms" id="formsArea">
-                        <div class="form-box">
-                            <div class="form-label">Past Tense</div>
-                            <div class="form-value" id="s_past">...</div>
-                        </div>
-                        <div class="form-box">
-                            <div class="form-label">P.P.</div>
-                            <div class="form-value" id="p_part">...</div>
-                        </div>
+                        <div class="form-box"><div class="form-label">Past Tense</div><div class="form-value" id="s_past">...</div></div>
+                        <div class="form-box"><div class="form-label">P.P.</div><div class="form-value" id="p_part">...</div></div>
                     </div>
                 </div>
-
                 <div class="card-back">
-                    <div style="font-size: 40px; font-weight: bold; margin-bottom: 20px;" id="c_trans">...</div>
+                    <div style="font-size: 36px; font-weight: bold; margin-bottom: 20px;" id="c_trans">...</div>
                     <div style="background: white; padding: 20px; border-radius: 15px; border-left: 5px solid var(--success); text-align: left;">
                         <div style="font-weight: bold; color: var(--success); margin-bottom: 10px;">💡 記憶點：</div>
-                        <div style="font-size: 20px;" id="m_tip">...</div>
+                        <div style="font-size: 18px;" id="m_tip">...</div>
                     </div>
                 </div>
             </div>
         </div>
-        <p style="font-size: 18px; color: #666; margin-top: 20px;">進度: <span id="currentIndexDisplay">1</span> / <span id="totalCountDisplay">120</span></p>
+        <p style="font-size: 18px; color: #666; margin-top: 20px;">單詞進度: <span id="currentIndexDisplay">1</span> / <span id="totalCountDisplay">120</span></p>
     </div>
-
     <div class="controls-column">
-        <button class="btn btn-main" id="toggleModeBtn" onclick="toggleMode(event)">✍️ 拼寫練習</button>
+        <button class="btn btn-main" id="toggleModeBtn" onclick="toggleMode(event)">✍️ 拼寫模式</button>
         <button class="btn btn-outline" onclick="nextCard(event)">下一個 ➡</button>
-        <button class="btn btn-random" onclick="randomCard()">🔀 隨機一個</button>
+        <button class="btn btn-random" onclick="randomCard()">🔀 隨機跳轉</button>
         <button class="btn btn-outline" onclick="prevCard(event)">⬅ 上一個</button>
     </div>
 </div>
 
-<!-- 收藏列表彈窗 -->
 <div id="favModal" onclick="this.style.display='none'">
     <div class="modal-content" onclick="event.stopPropagation()">
-        <h3>❤️ 我的收藏列表</h3>
+        <h3>❤️ 我的收藏</h3>
         <div id="favListContainer"></div>
-        <button class="btn btn-main" style="width: 100%; margin-top: 15px;" onclick="document.getElementById('favModal').style.display='none'">關閉</button>
     </div>
 </div>
 
 <script>
-    // 數據保持不變
     const allData = [
-        { v1: "be (is/am/are)", v2: "was/were", v3: "been", type: "ABC", zh: "是/存在", tip: "Be-was-been: 像 'be' 在過去是 'was'，已經 'been' 過。" },
-        { v1: "become", v2: "became", v3: "become", type: "ABA", zh: "成為", tip: "Become-became-become: 回歸原形，像循環。" },
-        { v1: "begin", v2: "began", v3: "begun", type: "ABC", zh: "開始", tip: "Begin-began-begun: 'gun' 像開始的槍聲。" },
-        { v1: "bite", v2: "bit", v3: "bitten", type: "ABC", zh: "咬", tip: "Bite-bit-bitten: 'bit' 短咬，'bitten' 被咬。" },
-        { v1: "blow", v2: "blew", v3: "blown", type: "ABC", zh: "吹", tip: "Blow-blew-blown: 'ew' 音像風吹。" },
-        { v1: "break", v2: "broke", v3: "broken", type: "ABC", zh: "打破", tip: "Break-broke-broken: 打破後 'broken' 碎片。" },
-        { v1: "bring", v2: "brought", v3: "brought", type: "ABB", zh: "帶來", tip: "Bring-brought-brought: 'brought' 像帶來東西。" },
-        { v1: "build", v2: "built", v3: "built", type: "ABB", zh: "建造", tip: "Build-built-built: 'built' 建造完成。" },
-        { v1: "burn", v2: "burnt/burned", v3: "burnt/burned", type: "ABB", zh: "燃燒", tip: "規則或 't' 像燒焦。" },
-        { v1: "buy", v2: "bought", v3: "bought", type: "ABB", zh: "買", tip: "Buy-bought-bought: 'bought' 像買的東西。" },
-        { v1: "catch", v2: "caught", v3: "caught", type: "ABB", zh: "抓住", tip: "Catch-caught-caught: 'caught' 抓住。" },
-        { v1: "choose", v2: "chose", v3: "chosen", type: "ABC", zh: "選擇", tip: "Choose-chose-chosen: 'chosen' 選擇的。" },
-        { v1: "come", v2: "came", v3: "come", type: "ABA", zh: "來", tip: "Come-came-come: 來回原形。" },
-        { v1: "cost", v2: "cost", v3: "cost", type: "AAA", zh: "花費", tip: "不變形。" },
-        { v1: "cut", v2: "cut", v3: "cut", type: "AAA", zh: "切割", tip: "不變形。" },
-        { v1: "do", v2: "did", v3: "done", type: "ABC", zh: "做", tip: "Do-did-done: 'done' 完成。" },
-        { v1: "drink", v2: "drank", v3: "drunk", type: "ABC", zh: "喝", tip: "Drink-drank-drunk: 'drunk' 喝醉。" },
-        { v1: "eat", v2: "ate", v3: "eaten", type: "ABC", zh: "吃", tip: "Eat-ate-eaten: 'ate' 吃過。" },
-        { v1: "find", v2: "found", v3: "found", type: "ABB", zh: "找到", tip: "Find-found-found: 'found' 找到。" },
-        { v1: "get", v2: "got", v3: "got", type: "ABB", zh: "得到", tip: "Get-got-got: 'got' 得到。" },
-        { v1: "go", v2: "went", v3: "gone", type: "ABC", zh: "去", tip: "Go-went-gone: 'gone' 走了。" },
-        { v1: "have", v2: "had", v3: "had", type: "ABB", zh: "有", tip: "Have-had-had: 'had' 有過。" },
-        { v1: "know", v2: "knew", v3: "known", type: "ABC", zh: "知道", tip: "Know-knew-known: 'known' 知道。" },
-        { v1: "read", v2: "read", v3: "read", type: "AAA", zh: "閱讀", tip: "發音變，拼寫不變。" },
-        { v1: "run", v2: "ran", v3: "run", type: "ABA", zh: "跑", tip: "回歸 'run'。" },
-        { v1: "see", v2: "saw", v3: "seen", type: "ABC", zh: "看見", tip: "See-saw-seen: 'seen' 看見。" },
-        { v1: "swim", v2: "swam", v3: "swum", type: "ABC", zh: "游泳", tip: "Swim-swam-swum: 'swum' 游。" },
-        { v1: "take", v2: "took", v3: "taken", type: "ABC", zh: "拿", tip: "Take-took-taken: 'taken' 拿。" },
-        { v1: "win", v2: "won", v3: "won", type: "ABB", zh: "贏", tip: "Win-won-won: 'won' 贏。" },
-        { v1: "write", v2: "wrote", v3: "written", type: "ABC", zh: "寫", tip: "Write-wrote-written: 'written' 寫。" }
+        {v1:"be",v2:"was/were",v3:"been",type:"ABC",zh:"是/存在",tip:"Be-was-been"},
+        {v1:"become",v2:"became",v3:"become",type:"ABA",zh:"成為",tip:"回歸原形"},
+        {v1:"begin",v2:"began",v3:"begun",type:"ABC",zh:"開始",tip:"gun像發令槍聲"},
+        {v1:"bite",v2:"bit",v3:"bitten",type:"ABC",zh:"咬",tip:"bit短，bitten長"},
+        {v1:"blow",v2:"blew",v3:"blown",type:"ABC",zh:"吹",tip:"ew像風吹聲"},
+        {v1:"break",v2:"broke",v3:"broken",type:"ABC",zh:"打破",tip:"broken碎片"},
+        {v1:"bring",v2:"brought",v3:"brought",type:"ABB",zh:"帶來",tip:"bring-brought"},
+        {v1:"build",v2:"built",v3:"built",type:"ABB",zh:"建造",tip:"t結尾表示完成"},
+        {v1:"burn",v2:"burnt/burned",v3:"burnt/burned",type:"ABB",zh:"燃燒",tip:"規則或t結尾"},
+        {v1:"buy",v2:"bought",v3:"bought",type:"ABB",zh:"買",tip:"buy-bought"},
+        {v1:"catch",v2:"caught",v3:"caught",type:"ABB",zh:"抓住",tip:"catch-caught"},
+        {v1:"choose",v2:"chose",v3:"chosen",type:"ABC",zh:"選擇",tip:"雙o變單o"},
+        {v1:"climb",v2:"climbed",v3:"climbed",type:"REG",zh:"爬",tip:"規則動詞"},
+        {v1:"come",v2:"came",v3:"come",type:"ABA",zh:"來",tip:"come-came-come"},
+        {v1:"comment",v2:"commented",v3:"commented",type:"REG",zh:"評論",tip:"規則動詞"},
+        {v1:"cost",v2:"cost",v3:"cost",type:"AAA",zh:"花費",tip:"三態不變"},
+        {v1:"cough",v2:"coughed",v3:"coughed",type:"REG",zh:"咳嗽",tip:"規則動詞"},
+        {v1:"crash",v2:"crashed",v3:"crashed",type:"REG",zh:"撞毀",tip:"規則動詞"},
+        {v1:"cross",v2:"crossed",v3:"crossed",type:"REG",zh:"穿越",tip:"規則動詞"},
+        {v1:"cut",v2:"cut",v3:"cut",type:"AAA",zh:"切割",tip:"三態不變"},
+        {v1:"cycle",v2:"cycled",v3:"cycled",type:"REG",zh:"騎車",tip:"規則動詞"},
+        {v1:"dig",v2:"dug",v3:"dug",type:"ABB",zh:"挖",tip:"dig-dug"},
+        {v1:"do",v2:"did",v3:"done",type:"ABC",zh:"做",tip:"do-did-done"},
+        {v1:"draw",v2:"drew",v3:"drawn",type:"ABC",zh:"畫",tip:"aw-ew-awn"},
+        {v1:"drill",v2:"drilled",v3:"drilled",type:"REG",zh:"鑽孔",tip:"規則動詞"},
+        {v1:"drink",v2:"drank",v3:"drunk",type:"ABC",zh:"喝",tip:"i-a-u變化"},
+        {v1:"drive",v2:"drove",v3:"driven",type:"ABC",zh:"駕駛",tip:"drive-drove-driven"},
+        {v1:"eat",v2:"ate",v3:"eaten",type:"ABC",zh:"吃",tip:"eat-ate-eaten"},
+        {v1:"exercise",v2:"exercised",v3:"exercised",type:"REG",zh:"鍛煉",tip:"規則加d"},
+        {v1:"explore",v2:"explored",v3:"explored",type:"REG",zh:"探索",tip:"規則加d"},
+        {v1:"express",v2:"expressed",v3:"expressed",type:"REG",zh:"表達",tip:"規則動詞"},
+        {v1:"fall",v2:"fell",v3:"fallen",type:"ABC",zh:"掉落",tip:"fall-fell-fallen"},
+        {v1:"feed",v2:"fed",v3:"fed",type:"ABB",zh:"餵食",tip:"雙e變單e"},
+        {v1:"feel",v2:"felt",v3:"felt",type:"ABB",zh:"感覺",tip:"feel-felt"},
+        {v1:"fight",v2:"fought",v3:"fought",type:"ABB",zh:"戰鬥",tip:"fight-fought"},
+        {v1:"find",v2:"found",v3:"found",type:"ABB",zh:"找到",tip:"find-found"},
+        {v1:"fly",v2:"flew",v3:"flown",type:"ABC",zh:"飛",tip:"fly-flew-flown"},
+        {v1:"follow",v2:"followed",v3:"followed",type:"REG",zh:"跟隨",tip:"規則動詞"},
+        {v1:"forget",v2:"forgot",v3:"forgotten",type:"ABC",zh:"忘記",tip:"雙寫t"},
+        {v1:"get",v2:"got",v3:"got",type:"ABB",zh:"得到",tip:"get-got"},
+        {v1:"go",v2:"went",v3:"gone",type:"ABC",zh:"去",tip:"去完就gone了"},
+        {v1:"give",v2:"gave",v3:"given",type:"ABC",zh:"給",tip:"give-gave-given"},
+        {v1:"graduate",v2:"graduated",v3:"graduated",type:"REG",zh:"畢業",tip:"規則加d"},
+        {v1:"grow",v2:"grew",v3:"grown",type:"ABC",zh:"成長",tip:"ow-ew-own"},
+        {v1:"have",v2:"had",v3:"had",type:"ABB",zh:"有",tip:"have-had"},
+        {v1:"hear",v2:"heard",v3:"heard",type:"ABB",zh:"聽到",tip:"hear+d"},
+        {v1:"hide",v2:"hid",v3:"hidden",type:"ABC",zh:"隱藏",tip:"hide-hid-hidden"},
+        {v1:"hit",v2:"hit",v3:"hit",type:"AAA",zh:"擊打",tip:"不變"},
+        {v1:"hold",v2:"held",v3:"held",type:"ABB",zh:"握住",tip:"hold-held"},
+        {v1:"hurt",v2:"hurt",v3:"hurt",type:"AAA",zh:"傷害",tip:"不變"},
+        {v1:"hunt",v2:"hunted",v3:"hunted",type:"REG",zh:"狩獵",tip:"規則動詞"},
+        {v1:"infect",v2:"infected",v3:"infected",type:"REG",zh:"感染",tip:"規則動詞"},
+        {v1:"invent",v2:"invented",v3:"invented",type:"REG",zh:"發明",tip:"規則動詞"},
+        {v1:"keep",v2:"kept",v3:"kept",type:"ABB",zh:"保持",tip:"keep-kept"},
+        {v1:"know",v2:"knew",v3:"known",type:"ABC",zh:"知道",tip:"ow-ew-own"},
+        {v1:"lead",v2:"led",v3:"led",type:"ABB",zh:"領導",tip:"ea變單e"},
+        {v1:"learn",v2:"learned/learnt",v3:"learned/learnt",type:"ABB",zh:"學習",tip:"兩種皆可"},
+        {v1:"leave",v2:"left",v3:"left",type:"ABB",zh:"離開",tip:"leave-left"},
+        {v1:"let",v2:"let",v3:"let",type:"AAA",zh:"讓",tip:"不變"},
+        {v1:"lose",v2:"lost",v3:"lost",type:"ABB",zh:"失去",tip:"lose-lost"},
+        {v1:"make",v2:"made",v3:"made",type:"ABB",zh:"製作",tip:"make-made"},
+        {v1:"mean",v2:"meant",v3:"meant",type:"ABB",zh:"意味",tip:"mean+t"},
+        {v1:"meet",v2:"met",v3:"met",type:"ABB",zh:"遇見",tip:"雙e變單e"},
+        {v1:"pay",v2:"paid",v3:"paid",type:"ABB",zh:"支付",tip:"pay-paid"},
+        {v1:"plan",v2:"planned",v3:"planned",type:"REG",zh:"計劃",tip:"雙寫n"},
+        {v1:"pull",v2:"pulled",v3:"pulled",type:"REG",zh:"拉",tip:"規則動詞"},
+        {v1:"put",v2:"put",v3:"put",type:"AAA",zh:"放置",tip:"不變"},
+        {v1:"read",v2:"read",v3:"read",type:"AAA",zh:"閱讀",tip:"拼寫不變讀音變"},
+        {v1:"report",v2:"reported",v3:"reported",type:"REG",zh:"報告",tip:"規則動詞"},
+        {v1:"rescue",v2:"rescued",v3:"rescued",type:"REG",zh:"救援",tip:"規則加d"},
+        {v1:"ride",v2:"rode",v3:"ridden",type:"ABC",zh:"騎",tip:"ride-rode-ridden"},
+        {v1:"rise",v2:"rose",v3:"risen",type:"ABC",zh:"上升",tip:"rise-rose-risen"},
+        {v1:"run",v2:"ran",v3:"run",type:"ABA",zh:"跑",tip:"run-ran-run"},
+        {v1:"see",v2:"saw",v3:"seen",type:"ABC",zh:"看見",tip:"see-saw-seen"},
+        {v1:"sell",v2:"sold",v3:"sold",type:"ABB",zh:"賣",tip:"sell-sold"},
+        {v1:"send",v2:"sent",v3:"sent",type:"ABB",zh:"發送",tip:"d變t"},
+        {v1:"set",v2:"set",v3:"set",type:"AAA",zh:"設置",tip:"不變"},
+        {v1:"sing",v2:"sang",v3:"sung",type:"ABC",zh:"唱歌",tip:"i-a-u變化"},
+        {v1:"shake",v2:"shook",v3:"shaken",type:"ABC",zh:"搖動",tip:"shake-shook-shaken"},
+        {v1:"shine",v2:"shone/shined",v3:"shone/shined",type:"ABB",zh:"發光",tip:"shone發光"},
+        {v1:"shoot",v2:"shot",v3:"shot",type:"ABB",zh:"射擊",tip:"雙o變單o"},
+        {v1:"show",v2:"showed",v3:"shown",type:"ABC",zh:"顯示",tip:"showed-shown"},
+        {v1:"shut",v2:"shut",v3:"shut",type:"AAA",zh:"關閉",tip:"不變"},
+        {v1:"sink",v2:"sank/sunk",v3:"sunk",type:"ABC",zh:"沉沒",tip:"i-a-u變化"},
+        {v1:"sit",v2:"sat",v3:"sat",type:"ABB",zh:"坐",tip:"sit-sat"},
+        {v1:"sleep",v2:"slept",v3:"slept",type:"ABB",zh:"睡覺",tip:"sleep-slept"},
+        {v1:"slide",v2:"slid",v3:"slid",type:"ABB",zh:"滑動",tip:"slide-slid"},
+        {v1:"smell",v2:"smelled/smelt",v3:"smelled/smelt",type:"REG",zh:"聞",tip:"規則或t"},
+        {v1:"sneeze",v2:"sneezed",v3:"sneezed",type:"REG",zh:"打噴嚏",tip:"規則加d"},
+        {v1:"speak",v2:"spoke",v3:"spoken",type:"ABC",zh:"說話",tip:"speak-spoke-spoken"},
+        {v1:"spell",v2:"spelled/spelt",v3:"spelled/spelt",type:"REG",zh:"拼寫",tip:"規則或t"},
+        {v1:"spend",v2:"spent",v3:"spent",type:"ABB",zh:"花費",tip:"d變t"},
+        {v1:"spread",v2:"spread",v3:"spread",type:"AAA",zh:"傳播",tip:"不變"},
+        {v1:"spring",v2:"sprang/sprung",v3:"sprung",type:"ABC",zh:"彈跳",tip:"i-a-u變化"},
+        {v1:"stand",v2:"stood",v3:"stood",type:"ABB",zh:"站立",tip:"stand-stood"},
+        {v1:"study",v2:"studied",v3:"studied",type:"REG",zh:"學習",tip:"y變ied"},
+        {v1:"steal",v2:"stole",v3:"stolen",type:"ABC",zh:"偷",tip:"steal-stole-stolen"},
+        {v1:"stick",v2:"stuck",v3:"stuck",type:"ABB",zh:"黏",tip:"stick-stuck"},
+        {v1:"strike",v2:"struck/stricken",v3:"struck/stricken",type:"ABB",zh:"打擊",tip:"strike-struck"},
+        {v1:"suggest",v2:"suggested",v3:"suggested",type:"REG",zh:"建議",tip:"規則動詞"},
+        {v1:"survive",v2:"survived",v3:"survived",type:"REG",zh:"生存",tip:"規則加d"},
+        {v1:"sweep",v2:"swept",v3:"swept",type:"ABB",zh:"掃",tip:"sweep-swept"},
+        {v1:"swim",v2:"swam",v3:"swum",type:"ABC",zh:"游泳",tip:"i-a-u變化"},
+        {v1:"swing",v2:"swung",v3:"swung",type:"ABB",zh:"擺動",tip:"swing-swung"},
+        {v1:"take",v2:"took",v3:"taken",type:"ABC",zh:"拿",tip:"take-took-taken"},
+        {v1:"teach",v2:"taught",v3:"taught",type:"ABB",zh:"教",tip:"teach-taught"},
+        {v1:"tell",v2:"told",v3:"told",type:"ABB",zh:"告訴",tip:"tell-told"},
+        {v1:"think",v2:"thought",v3:"thought",type:"ABB",zh:"思考",tip:"think-thought"},
+        {v1:"trap",v2:"trapped",v3:"trapped",type:"REG",zh:"陷阱",tip:"雙寫p"},
+        {v1:"travel",v2:"travelled/traveled",v3:"travelled/traveled",type:"REG",zh:"旅行",tip:"規則動詞"},
+        {v1:"throw",v2:"threw",v3:"thrown",type:"ABC",zh:"扔",tip:"ow-ew-own"},
+        {v1:"understand",v2:"understood",v3:"understood",type:"ABB",zh:"理解",tip:"understand-understood"},
+        {v1:"undo",v2:"undid",v3:"undone",type:"ABC",zh:"撤消",tip:"do-did-done變形"},
+        {v1:"wake",v2:"woke/waked",v3:"woken/waked/woke",type:"ABC",zh:"醒來",tip:"wake-woke-woken"},
+        {v1:"wear",v2:"wore",v3:"worn",type:"ABC",zh:"穿",tip:"wear-wore-worn"},
+        {v1:"weep",v2:"wept",v3:"wept",type:"ABB",zh:"哭泣",tip:"weep-wept"},
+        {v1:"win",v2:"won",v3:"won",type:"ABB",zh:"贏",tip:"win-won"},
+        {v1:"write",v2:"wrote",v3:"written",type:"ABC",zh:"寫",tip:"write-wrote-written"},
+        {v1:"yawn",v2:"yawned",v3:"yawned",type:"REG",zh:"打哈欠",tip:"規則動詞"},
+        {v1:"yell",v2:"yelled",v3:"yelled",type:"REG",zh:"叫喊",tip:"規則動詞"}
     ];
 
     let currentList = [...allData];
     let currentIndex = 0;
     let isQuizMode = false;
-    let favorites = JSON.parse(localStorage.getItem('vMaster_Favs')) || [];
+    let favorites = JSON.parse(localStorage.getItem('vMaster_Favs_120')) || [];
 
     function updateUI() {
         const item = currentList[currentIndex];
-        const inner = document.getElementById('cardInner');
-        inner.classList.remove('is-flipped'); 
-
+        document.getElementById('cardInner').classList.remove('is-flipped');
         document.getElementById('p_tense').innerText = item.v1;
         document.getElementById('s_past').innerText = item.v2;
         document.getElementById('p_part').innerText = item.v3;
         document.getElementById('c_trans').innerText = item.zh;
         document.getElementById('m_tip').innerText = item.tip;
-        
-        const tag = document.getElementById('typeTag');
-        tag.innerText = item.type;
-        tag.className = `tag tag-${item.type.toLowerCase()}`;
-
+        document.getElementById('typeTag').innerText = item.type;
+        document.getElementById('typeTag').className = `tag tag-${item.type.toLowerCase()}`;
         document.getElementById('currentIndexDisplay').innerText = currentIndex + 1;
         document.getElementById('totalCountDisplay').innerText = currentList.length;
         document.getElementById('favCount').innerText = favorites.length;
-
         const isFav = favorites.some(f => f.v1 === item.v1);
         document.getElementById('cardFavBtn').classList.toggle('active', isFav);
         document.getElementById('cardFavBtn').innerText = isFav ? '★' : '☆';
-
-        if (isQuizMode) {
-            document.getElementById('formsArea').style.display = 'none';
-            document.getElementById('quizArea').style.display = 'block';
-            resetQuiz();
-        } else {
-            document.getElementById('formsArea').style.display = 'grid';
-            document.getElementById('quizArea').style.display = 'none';
-        }
+        document.getElementById('formsArea').style.display = isQuizMode ? 'none' : 'grid';
+        document.getElementById('quizArea').style.display = isQuizMode ? 'block' : 'none';
+        if(isQuizMode) resetQuiz();
     }
 
-    function handleFlip(e) {
-        if (e.target.closest('button') || e.target.closest('input')) return;
-        document.getElementById('cardInner').classList.toggle('is-flipped');
-    }
-
-    function toggleFav(e) {
-        if(e) e.stopPropagation();
-        const item = currentList[currentIndex];
+    function handleFlip(e) { if (!e.target.closest('button') && !e.target.closest('input')) document.getElementById('cardInner').classList.toggle('is-flipped'); }
+    function toggleFav(e) { 
+        e.stopPropagation(); const item = currentList[currentIndex];
         const idx = favorites.findIndex(f => f.v1 === item.v1);
-        if (idx > -1) favorites.splice(idx, 1);
-        else favorites.push(item);
-        localStorage.setItem('vMaster_Favs', JSON.stringify(favorites));
-        updateUI();
+        if (idx > -1) favorites.splice(idx, 1); else favorites.push(item);
+        localStorage.setItem('vMaster_Favs_120', JSON.stringify(favorites)); updateUI();
     }
-
     function showFavList() {
         const container = document.getElementById('favListContainer');
-        container.innerHTML = favorites.length ? '' : '<p>尚未收藏任何詞語</p>';
-        favorites.forEach(item => {
-            container.innerHTML += `
-                <div class="fav-item">
-                    <span><strong>${item.v1}</strong> (${item.zh})</span>
-                    <span style="color:var(--accent)">${item.v2} / ${item.v3}</span>
-                </div>
-            `;
-        });
+        container.innerHTML = favorites.length ? '' : '<p>尚未收藏單詞</p>';
+        favorites.forEach(item => { container.innerHTML += `<div class="fav-item"><span><strong>${item.v1}</strong></span><span>${item.v2} / ${item.v3}</span></div>`; });
         document.getElementById('favModal').style.display = 'flex';
     }
-
-    function randomCard() {
-        currentIndex = Math.floor(Math.random() * currentList.length);
-        updateUI();
-    }
-
+    function randomCard() { currentIndex = Math.floor(Math.random() * currentList.length); updateUI(); }
     function nextCard() { currentIndex = (currentIndex + 1) % currentList.length; updateUI(); }
     function prevCard() { currentIndex = (currentIndex - 1 + currentList.length) % currentList.length; updateUI(); }
-
-    function toggleMode(e) {
-        isQuizMode = !isQuizMode;
-        document.getElementById('toggleModeBtn').innerText = isQuizMode ? "👁 顯示答案" : "✍️ 拼寫練習";
-        updateUI();
-    }
-
+    function toggleMode() { isQuizMode = !isQuizMode; document.getElementById('toggleModeBtn').innerText = isQuizMode ? "👁 顯示答案" : "✍️ 拼寫模式"; updateUI(); }
+    function resetQuiz() { document.getElementById('inputPast').value = ""; document.getElementById('inputPP').value = ""; document.getElementById('inputPast').style.borderColor = "#ddd"; document.getElementById('inputPP').style.borderColor = "#ddd"; }
     function checkAnswer(e) {
-        e.stopPropagation();
-        const item = currentList[currentIndex];
-        const v2In = document.getElementById('inputPast');
-        const v3In = document.getElementById('inputPP');
-        const isCorrect = (val, target) => target.toLowerCase().split('/').includes(val.trim().toLowerCase());
-        
-        const c2 = isCorrect(v2In.value, item.v2);
-        const c3 = isCorrect(v3In.value, item.v3);
-        
-        v2In.style.borderColor = c2 ? 'var(--success)' : 'var(--danger)';
-        v3In.style.borderColor = c3 ? 'var(--success)' : 'var(--danger)';
-        
-        if (c2 && c3) setTimeout(nextCard, 800);
+        e.stopPropagation(); const item = currentList[currentIndex];
+        const v2Val = document.getElementById('inputPast').value.trim().toLowerCase();
+        const v3Val = document.getElementById('inputPP').value.trim().toLowerCase();
+        const c2 = item.v2.toLowerCase().split('/').includes(v2Val);
+        const c3 = item.v3.toLowerCase().split('/').includes(v3Val);
+        document.getElementById('inputPast').style.borderColor = c2 ? 'var(--success)' : 'var(--danger)';
+        document.getElementById('inputPP').style.borderColor = c3 ? 'var(--success)' : 'var(--danger)';
+        if(c2 && c3) setTimeout(nextCard, 800);
     }
-
-    function resetQuiz() {
-        const v2In = document.getElementById('inputPast');
-        const v3In = document.getElementById('inputPP');
-        v2In.value = ""; v3In.value = "";
-        v2In.style.borderColor = "#ddd"; v3In.style.borderColor = "#ddd";
-    }
-
     function setFilter(type) {
         if (type === 'all') currentList = [...allData];
-        else if (type === 'FAV') {
-            if(favorites.length === 0) { alert("收藏列表為空！"); return; }
-            currentList = [...favorites];
-        }
         else currentList = allData.filter(d => d.type === type);
-        currentIndex = 0;
-        updateUI();
+        currentIndex = 0; updateUI();
     }
-
-    function speakTrio(e) {
-        e.stopPropagation();
-        const item = currentList[currentIndex];
-        const speech = new SpeechSynthesisUtterance(`${item.v1}, ${item.v2}, ${item.v3}`);
-        speech.lang = 'en-US';
-        speech.rate = 0.8;
-        window.speechSynthesis.speak(speech);
-    }
-
+    function speakTrio(e) { e.stopPropagation(); const item = currentList[currentIndex]; const speech = new SpeechSynthesisUtterance(`${item.v1}, ${item.v2}, ${item.v3}`); speech.lang = 'en-US'; speech.rate = 0.8; window.speechSynthesis.speak(speech); }
     updateUI();
 </script>
 </body>
